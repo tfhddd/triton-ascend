@@ -26,6 +26,34 @@ Determine and install the CANN, Python, and TorchNPU software versions. For the 
 
 Note: For more compatibility relationships, please refer to the [Version Description Table](./release_note.md#version-compatibility-matrix).
 
+## Quick Start with Image (Recommended)
+
+To skip host CANN/Python/TorchNPU installation and the pip install step, you can directly use the **pre-built Triton-Ascend turnkey image**. The image already integrates CANN 9.0.0, torch_npu 2.7.1.post4, and Triton-Ascend 3.2.1, with CANN environment variables configured automatically — reducing environment preparation time from tens of minutes (including compilation) down to the time it takes to pull the image. For the full list of image tags, see [Installation Guide - Development Images](./installation_guide.md#development-images).
+
+```bash
+# Taking the A3 chip as an example, pull and start the container (replace the tag with your actual chip model)
+docker run -u 0 -dit --shm-size=512g --name=triton-ascend_container \
+--security-opt seccomp=unconfined \
+--device=/dev/davinci0 \
+--device=/dev/davinci_manager \
+--device=/dev/devmm_svm \
+--device=/dev/hisi_hdc \
+-v /usr/local/dcmi:/usr/local/dcmi \
+-v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+-v /usr/local/sbin/npu-smi:/usr/local/sbin/npu-smi \
+-v /usr/local/Ascend/driver:/usr/local/Ascend/driver \
+-v /etc/ascend_install.info:/etc/ascend_install.info \
+quay.io/ascend/triton:3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11 \
+/bin/bash
+
+# Enter the container; CANN env is auto-configured and Triton-Ascend is pre-installed, no pip install needed
+docker exec -u root -it triton-ascend_container /bin/bash
+
+# Inside the container, clone the repo to get the example and run it
+git clone https://github.com/triton-lang/triton-ascend.git
+python3 ./triton-ascend/third_party/ascend/tutorials/01-vector-add.py
+```
+
 ## Quick Installation
 
 ```bash

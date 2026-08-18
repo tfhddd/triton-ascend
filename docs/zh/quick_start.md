@@ -27,6 +27,34 @@
 
 注：更多配套关系请参考[版本说明表](./release_note.md#version-compatibility-matrix)。
 
+## 镜像快速上手（推荐）
+
+若希望跳过宿主机 CANN/Python/TorchNPU 安装与 pip 安装步骤，可直接使用**预装 Triton-Ascend 的开箱即用镜像**：镜像已集成 CANN 9.0.0、torch_npu 2.7.1.post4 与 Triton-Ascend 3.2.1，并自动配置 CANN 环境变量，环境准备时长可从数十分钟（含编译）缩短至镜像拉取完成即可。完整镜像标签见[安装指南-开发镜像](./installation_guide.md#开发镜像)。
+
+```bash
+# 以 A3 芯片为例，拉取并启动容器（按实际芯片型号替换镜像标签）
+docker run -u 0 -dit --shm-size=512g --name=triton-ascend_container \
+--security-opt seccomp=unconfined \
+--device=/dev/davinci0 \
+--device=/dev/davinci_manager \
+--device=/dev/devmm_svm \
+--device=/dev/hisi_hdc \
+-v /usr/local/dcmi:/usr/local/dcmi \
+-v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+-v /usr/local/sbin/npu-smi:/usr/local/sbin/npu-smi \
+-v /usr/local/Ascend/driver:/usr/local/Ascend/driver \
+-v /etc/ascend_install.info:/etc/ascend_install.info \
+quay.io/ascend/triton:3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11 \
+/bin/bash
+
+# 进入容器，CANN 环境变量已自动配置、Triton-Ascend 已预装，无需 pip 安装
+docker exec -u root -it triton-ascend_container /bin/bash
+
+# 容器内拉取源码仓获取样例并运行
+git clone https://github.com/triton-lang/triton-ascend.git
+python3 ./triton-ascend/third_party/ascend/tutorials/01-vector-add.py
+```
+
 ## 快速安装
 
 ```bash

@@ -103,82 +103,102 @@ If you need to customize the LLVM build process, follow the steps below to compi
 
 ## Development Images
 
-### Check Image Versions
+To minimize environment setup time, it is recommended to use the **pre-built Triton-Ascend turnkey image**. The image already integrates CANN, torch_npu, and Triton-Ascend, with CANN environment variables configured automatically. After pulling and entering the container, you can run examples directly — **no need to perform the "Quick Installation" or "Source Installation" steps above** — compressing environment preparation time from tens of minutes (including compilation) down to the time it takes to pull the image.
 
-**Table 1** Mapping of CANN versions to image tags.
+### Image Component Versions
+
+**Table 1** Built-in component versions of the turnkey image.
 <table style="table-layout: fixed; width: 100%; border-collapse: collapse;">
   <tr style="height: 50px;">
-    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">CANN Version</th>
-    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Chip Type</th>
-    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Python Version</th>
+    <th style="width: 33%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Component</th>
+    <th style="width: 67%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Version</th>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">Triton-Ascend</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">CANN</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">Torch-npu</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">2.7.1.post4</td>
+  </tr>
+</table>
+
+### Image Tags
+
+**Table 2** Pre-built Triton-Ascend image tags (repository `quay.io/ascend/triton`; tag format: `{triton-ascend version}-{CANN version}-{torch_npu version}-{product}-{os}-{python version}`).
+<table style="table-layout: fixed; width: 100%; border-collapse: collapse;">
+  <tr style="height: 50px;">
+    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Product</th>
+    <th style="width: 25%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">OS</th>
+    <th style="width: 15%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Python</th>
     <th style="width: 40%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Image Tag</th>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.10</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-910b-ubuntu22.04-py3.10</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">910b (A2)</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">debian12</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-910b-debian12-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">910b (A2)</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">ubuntu22.04</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-910b-ubuntu22.04-py3.11</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">910b (A2)</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">openeuler24.03</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-910b-openeuler24.03-py3.11</td>
+  </tr>
+  <tr style="height: 50px;">
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.10</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-a3-ubuntu22.04-py3.10</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">debian12</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-910b-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-debian12-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">ubuntu22.04</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-a3-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-910b-ubuntu22.04-py3.11</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">openeuler24.03</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-a3-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-openeuler24.03-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">950</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">debian12</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-950-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-950-debian12-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.12</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-910b-ubuntu22.04-py3.12</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.12</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-a3-ubuntu22.04-py3.12</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">950</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.12</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-950-ubuntu22.04-py3.12</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">ubuntu22.04</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-950-ubuntu22.04-py3.11</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">950</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">openeuler24.03</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-950-openeuler24.03-py3.11</td>
   </tr>
 </table>
 
 ### Using the Image
 
+The image has Triton-Ascend pre-installed and automatically sources the CANN environment variables on container startup, so you can run examples directly after entering the container.
+
 ```bash
-# Using 9.0.0-a3-ubuntu22.04-py3.11 as an example
+# Using 3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11 as an example
 docker run -u 0 -dit --shm-size=512g --name=triton-ascend_container \
 --security-opt seccomp=unconfined \
 --device=/dev/davinci0 \
@@ -198,12 +218,14 @@ docker run -u 0 -dit --shm-size=512g --name=triton-ascend_container \
 -v /usr/local/Ascend/driver:/usr/local/Ascend/driver \
 -v /home:/home \
 -v /etc/ascend_install.info:/etc/ascend_install.info \
-quay.io/ascend/cann:9.0.0-a3-ubuntu22.04-py3.11 \
+quay.io/ascend/triton:3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11 \
 /bin/bash
 
-# Enter the container; install Triton-Ascend via either Quick Installation or Source Installation method
+# Enter the container; Triton-Ascend is ready, you can run examples directly without any installation step
 docker exec -u root -it triton-ascend_container /bin/bash
 ```
+
+> If you need to build on a pure CANN base image and install/compile Triton-Ascend yourself, use the `quay.io/ascend/cann:<CANN tag>` image instead, and perform the "Quick Installation" or "Source Installation" steps above inside the container. For the full tag list, refer to [quay.io/ascend/cann](https://quay.io/repository/ascend/cann).
 
 ## Running Examples
 

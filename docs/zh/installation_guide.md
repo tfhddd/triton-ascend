@@ -104,82 +104,102 @@ pip install -e .
 
 ## 开发镜像
 
-### 检查镜像版本
+为最大程度缩短环境搭建耗时，推荐使用**预装 Triton-Ascend 的开箱即用镜像**。镜像已集成 CANN、torch_npu 与 Triton-Ascend，并自动配置 CANN 环境变量，拉取后进入容器即可直接运行样例，**无需再执行前文的“快速安装”或“源码安装”**，将环境准备时长从数十分钟（含编译）压缩至镜像拉取完成即可。
 
-**表1** CANN版本与镜像标签对照表。
+### 镜像组件版本
+
+**表1** 开箱即用镜像内置组件版本。
 <table style="table-layout: fixed; width: 100%; border-collapse: collapse;">
   <tr style="height: 50px;">
-    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">CANN版本</th>
-    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">芯片类型</th>
-    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Python版本</th>
+    <th style="width: 33%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">组件</th>
+    <th style="width: 67%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">版本</th>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">Triton-Ascend</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">CANN</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">Torch-npu</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">2.7.1.post4</td>
+  </tr>
+</table>
+
+### 镜像标签
+
+**表2** 预装 Triton-Ascend 镜像标签（仓库 `quay.io/ascend/triton`，标签格式：`{triton-ascend版本}-{CANN版本}-{torch_npu版本}-{适用产品}-{操作系统}-{python版本}`）。
+<table style="table-layout: fixed; width: 100%; border-collapse: collapse;">
+  <tr style="height: 50px;">
+    <th style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">适用产品</th>
+    <th style="width: 25%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">操作系统</th>
+    <th style="width: 15%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">Python版本</th>
     <th style="width: 40%; border: 1px solid #ddd; padding: 8px; text-align: left; background-color: #f5f5f5;">镜像标签</th>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.10</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-910b-ubuntu22.04-py3.10</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">910b（A2）</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">debian12</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-910b-debian12-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">910b（A2）</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">ubuntu22.04</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-910b-ubuntu22.04-py3.11</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">910b（A2）</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">openeuler24.03</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-910b-openeuler24.03-py3.11</td>
+  </tr>
+  <tr style="height: 50px;">
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.10</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-a3-ubuntu22.04-py3.10</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">debian12</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-910b-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-debian12-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">ubuntu22.04</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">8.5.0-a3-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-910b-ubuntu22.04-py3.11</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">openeuler24.03</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-a3-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-openeuler24.03-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">950</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">debian12</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-950-ubuntu22.04-py3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-950-debian12-py3.11</td>
   </tr>
   <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A2</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.12</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-910b-ubuntu22.04-py3.12</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">A3</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.12</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-a3-ubuntu22.04-py3.12</td>
-  </tr>
-  <tr style="height: 50px;">
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0</td>
     <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">950</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.12</td>
-    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">9.0.0-950-ubuntu22.04-py3.12</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">ubuntu22.04</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-950-ubuntu22.04-py3.11</td>
+  </tr>
+  <tr style="height: 50px;">
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">950</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">openeuler24.03</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.11</td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left;">3.2.1-cann9.0.0-torch_npu2.7.1.post4-950-openeuler24.03-py3.11</td>
   </tr>
 </table>
 
 ### 镜像使用
 
+镜像已预装 Triton-Ascend 并在容器启动时自动 source CANN 环境变量，进入容器后即可直接运行样例。
+
 ```bash
-# 这里以 9.0.0-a3-ubuntu22.04-py3.11 为例
+# 这里以 3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11 为例
 docker run -u 0 -dit --shm-size=512g --name=triton-ascend_container \
 --security-opt seccomp=unconfined \
 --device=/dev/davinci0 \
@@ -199,12 +219,14 @@ docker run -u 0 -dit --shm-size=512g --name=triton-ascend_container \
 -v /usr/local/Ascend/driver:/usr/local/Ascend/driver \
 -v /home:/home \
 -v /etc/ascend_install.info:/etc/ascend_install.info \
-quay.io/ascend/cann:9.0.0-a3-ubuntu22.04-py3.11 \
+quay.io/ascend/triton:3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11 \
 /bin/bash
 
-# 进入容器，可在前面的快速安装和源码安装中任选一种方式安装Triton-Ascend
+# 进入容器，Triton-Ascend 已就绪，可直接运行样例，无需任何安装步骤
 docker exec -u root -it triton-ascend_container /bin/bash
 ```
+
+> 若需基于纯 CANN 基础镜像自行安装或源码编译 Triton-Ascend，可改用 `quay.io/ascend/cann:<CANN标签>` 镜像，并在容器内执行前文“快速安装”或“源码安装”步骤。完整标签可参考 [quay.io/ascend/cann](https://quay.io/repository/ascend/cann)。
 
 ## 运行样例
 

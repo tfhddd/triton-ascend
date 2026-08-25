@@ -54,6 +54,8 @@ git clone https://github.com/triton-lang/triton-ascend.git
 python3 ./triton-ascend/third_party/ascend/tutorials/01-vector-add.py
 ```
 
+> 💡 For faster image pulls on x86 machines in China, use the Huawei Cloud SWR mirror `swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/triton:8.5.0-910b-ubuntu22.04-py3.11-latest` instead (a base image; run `pip install triton-ascend` inside, with the Huawei Cloud pip source pre-configured). See [Installation Guide - Development Images](./installation_guide.md#development-images) for details.
+
 ## Quick Installation
 
 ```bash

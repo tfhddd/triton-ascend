@@ -226,6 +226,8 @@ quay.io/ascend/triton:3.2.1-cann9.0.0-torch_npu2.7.1.post4-a3-ubuntu22.04-py3.11
 docker exec -u root -it triton-ascend_container /bin/bash
 ```
 
+> 💡 **国内 x86 机器加速拉取**：在国内 x86 环境下，可改用华为云 SWR 镜像 `swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/triton:8.5.0-910b-ubuntu22.04-py3.11-latest` 加速拉取。该镜像为基础环境镜像（CANN 8.5.0 + torch-npu + 构建工具），已预置华为云 pip 源，进入容器后执行 `pip install triton-ascend` 即可走国内源快速安装，默认 pip 源为 `index-url = https://repo.huaweicloud.com/repository/pypi/simple`、`extra-index-url = https://download.pytorch.org/whl/cpu`。
+
 > 若需基于纯 CANN 基础镜像自行安装或源码编译 Triton-Ascend，可改用 `quay.io/ascend/cann:<CANN标签>` 镜像，并在容器内执行前文“快速安装”或“源码安装”步骤。完整标签可参考 [quay.io/ascend/cann](https://quay.io/repository/ascend/cann)。
 
 ## 运行样例
